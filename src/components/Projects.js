@@ -12,7 +12,7 @@ const ProjectItem = ({
   videoSrc,
   imgAlt,
   demoLink,
-  isDoodle,
+  isDoodle = true,
 }) => {
   const cleanLink = link ? link.trim() : "";
   const displayUrl = cleanLink ? cleanLink.replace(/^https?:\/\//, "") : "";
@@ -107,8 +107,10 @@ export const Projects = () => {
             technologies="Three.js, React, TypeScript, Blender, WebGL"
             link="https://github.com/mchoi-cs/robotic-arm-simulator"
             date="2026"
-            imgSrc="/assets/robotic-arm-sim.png"
-            imgAlt="Robotic arm simulator screenshot"
+            imgSrc="/assets/robotic-arm-ink.jpg"
+            videoSrc="/assets/robotic-arm-animated.mp4"
+            imgAlt="Animated robotic rover arm ink sketch"
+            isDoodle
           />
 
           <ProjectItem
@@ -130,8 +132,10 @@ export const Projects = () => {
             link="https://github.com/mchoi-cs/BooBooBuddy"
             demoLink="https://youtu.be/MM9-h7IDBh0?si=2LGlW-vzDlIDZB3g"
             date="2026"
-            imgSrc="/assets/booboo.png"
-            imgAlt="BooBooBuddy preview"
+            imgSrc="/assets/booboo-ink.jpg"
+            videoSrc="/assets/booboo-animated.mp4"
+            imgAlt="Animated medical stethoscope and apothecary ink sketch"
+            isDoodle
           />
 
           <ProjectItem

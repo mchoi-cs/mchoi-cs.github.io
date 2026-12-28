@@ -30,7 +30,7 @@ export const Navbar = () => {
         <div className="navbar-image">
           <div className="navtext">
             <Link smooth duration={500} to="home-component" className="nav-brand">
-              <BrassStar size={26} />
+              <BrassStar size={34} />
             </Link>
           </div>
         </div>

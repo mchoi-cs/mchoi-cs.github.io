@@ -1,28 +1,36 @@
 import React from "react";
 
 /**
- * Hand-drawn little starfish/seashell mark cropped from Michelle's ink study.
+ * Animated hand-drawn ink star mark in Michelle's ink-wash style.
  */
-export const BrassStar = ({ size = 24, className = "" }) => (
-  <img
-    src="/assets/little-shell.png"
-    alt=""
+export const BrassStar = ({ size = 34, className = "" }) => (
+  <video
+    src="/assets/ink-star-animated.mp4"
+    poster="/assets/ink-star.jpg"
     width={size}
     height={size}
+    autoPlay
+    loop
+    muted
+    playsInline
     className={`motif-shell ${className}`}
     aria-hidden="true"
   />
 );
 
 /**
- * Minimal hairline rule with the little hand-drawn seashell/starfish doodle in the center.
+ * Minimal hairline rule with the animated ink star in the center.
  */
 export const SectionRule = () => (
   <div className="section-divider" aria-hidden="true">
     <span className="section-divider-line" />
-    <img
-      src="/assets/little-shell.png"
-      alt=""
+    <video
+      src="/assets/ink-star-animated.mp4"
+      poster="/assets/ink-star.jpg"
+      autoPlay
+      loop
+      muted
+      playsInline
       className="section-divider-shell"
     />
     <span className="section-divider-line" />

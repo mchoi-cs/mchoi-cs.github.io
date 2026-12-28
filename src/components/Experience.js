@@ -90,6 +90,9 @@ export const Experience = () => {
             technologies="C++, Python, AWS Bedrock"
             website="https://www.ericsson.com"
             date="September 2026 - December 2026"
+            imgSrc="/assets/foal-ink.jpg"
+            videoSrc="/assets/foal-animated.mp4"
+            imgAlt="Animated foal ink wash drawing"
           />
 
           <ExperienceItem
