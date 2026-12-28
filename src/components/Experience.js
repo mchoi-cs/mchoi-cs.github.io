@@ -1,7 +1,17 @@
 import React from "react";
+import { SectionRule } from "./Motifs";
 import "../css/About.css";
 
-const ExperienceItem = ({ company, roleLine, desc, technologies, website, date, imgSrc, imgAlt }) => {
+const ExperienceItem = ({
+  company,
+  roleLine,
+  desc,
+  technologies,
+  website,
+  date,
+  imgSrc,
+  imgAlt,
+}) => {
   const displayUrl = website ? website.replace(/^https?:\/\//, "") : "";
 
   return (
@@ -14,12 +24,18 @@ const ExperienceItem = ({ company, roleLine, desc, technologies, website, date, 
 
         {technologies ? (
           <p className="project-tech">
-            <span className="project-tech-label">technologies:</span> {technologies}
+            <span className="project-tech-label">technologies:</span>{" "}
+            {technologies}
           </p>
         ) : null}
 
         {website ? (
-          <a className="exp-link" href={website} target="_blank" rel="noreferrer">
+          <a
+            className="exp-link"
+            href={website}
+            target="_blank"
+            rel="noreferrer"
+          >
             {displayUrl}
           </a>
         ) : null}
@@ -32,10 +48,18 @@ const ExperienceItem = ({ company, roleLine, desc, technologies, website, date, 
           <div className="exp-doodleWrap">
             {website ? (
               <a href={website} target="_blank" rel="noreferrer">
-                <img className="exp-doodle" src={imgSrc} alt={imgAlt || ""} loading="lazy" />
+                <img
+                  className="exp-doodle"
+                  src={imgSrc}
+                  alt={imgAlt || ""}
+                />
               </a>
             ) : (
-              <img className="exp-doodle" src={imgSrc} alt={imgAlt || ""} loading="lazy" />
+              <img
+                className="exp-doodle"
+                src={imgSrc}
+                alt={imgAlt || ""}
+              />
             )}
           </div>
         ) : null}
@@ -68,14 +92,11 @@ export const Experience = () => {
             website="https://www.ford.com"
             date="September 2025 - August 2026"
             imgSrc="/assets/car.jpeg"
-            imgAlt="doodle"
+            imgAlt="Ford truck ink doodle"
           />
-
-          {/* <ExperienceItem
-            company="Government of Canada"
-            date="January 2025 - April 2025"
-          /> */}
         </div>
+
+        <SectionRule />
       </section>
     </div>
   );

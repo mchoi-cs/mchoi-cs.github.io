@@ -1,44 +1,87 @@
 /* -------------- navbar css -------------- */
 .active {
   position: fixed;
-  top: 0px;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 99;
-  transition: top 0.3s;
-  background: #ffffff;
+  transition: top 0.3s ease, background-color 0.25s ease;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .hidden {
   position: fixed;
   top: -10rem;
-  transform: translateY(20px);
-}
-
-.navtext {
-  text-align: left;
-  display: inline-block;
-  margin-left: 0.75rem;
-  margin-right: 0.75rem;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  transition: top 0.3s ease;
 }
 
 .navbar-wrapper {
   display: flex;
-  width: 100vw;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6px 32px;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
+  align-items: center;
 }
 
 .navbar-items {
-  margin: 20px 15px;
-  padding: 15px;
+  margin: 12px 0;
+  padding: 0;
   justify-content: center;
   display: flex;
+  gap: 28px;
+  list-style: none;
 }
 
 .navbar-image {
-  margin: 20px 15px;
+  margin: 12px 0;
 }
 
-.logo {
-  width: 50px;
-  max-width: 50px;
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 4px;
+  transition: transform 0.3s ease;
+}
+
+.nav-brand:hover {
+  transform: rotate(45deg);
+}
+
+.navtext {
+  display: inline-block;
+}
+
+.navtext p {
+  margin: 0;
+  font-family: "Karla", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  position: relative;
+  padding-bottom: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.navtext p::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--brass);
+  transition: width 0.25s ease;
+}
+
+.navtext p:hover::after {
+  width: 100%;
 }

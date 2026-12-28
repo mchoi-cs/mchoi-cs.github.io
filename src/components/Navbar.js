@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { Link } from "react-scroll";
+import { BrassStar } from "./Motifs";
 import "../css/Navbar.css";
 
 export const Navbar = () => {
@@ -9,7 +10,7 @@ export const Navbar = () => {
   const onScroll = useCallback(() => {
     const curScrollY = window.scrollY;
 
-    if (curScrollY > prevScrollY + 20) {
+    if (curScrollY > prevScrollY + 20 && curScrollY > 80) {
       setShow(false);
     } else if (curScrollY < prevScrollY) {
       setShow(true);
@@ -19,8 +20,7 @@ export const Navbar = () => {
   }, [prevScrollY]);
 
   useEffect(() => {
-    window.addEventListener("scroll", onScroll);
-
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [onScroll]);
 
@@ -29,30 +29,27 @@ export const Navbar = () => {
       <div className={show ? "active navbar-wrapper" : "hidden navbar-wrapper"}>
         <div className="navbar-image">
           <div className="navtext">
-            {" "}
-            <Link smooth to="home-component">
+            <Link smooth duration={500} to="home-component" className="nav-brand">
+              <BrassStar size={26} />
             </Link>
           </div>
         </div>
 
         <ol className="navbar-items">
           <div className="navtext">
-            {" "}
-            <Link smooth to="about-component">
+            <Link smooth duration={500} to="about-component">
               <p>About</p>
             </Link>
           </div>
           <div className="navtext">
-            {" "}
-            <Link smooth to="experience-component">
+            <Link smooth duration={500} to="experience-component">
               <p>Experience</p>
             </Link>
           </div>
           <div className="navtext">
-            {" "}
-            <Link smooth to="projects-component">
+            <Link smooth duration={500} to="projects-component">
               <p>Projects</p>
-            </Link>{" "}
+            </Link>
           </div>
         </ol>
       </div>

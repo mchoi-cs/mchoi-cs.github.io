@@ -11,8 +11,10 @@ const ProjectItem = ({
   imgSrc,
   imgAlt,
   demoLink,
+  isDoodle,
 }) => {
-  const displayUrl = link ? link.replace(/^https?:\/\//, "") : "";
+  const cleanLink = link ? link.trim() : "";
+  const displayUrl = cleanLink ? cleanLink.replace(/^https?:\/\//, "") : "";
 
   return (
     <article className="exp-item">
@@ -24,7 +26,12 @@ const ProjectItem = ({
           {demoLink ? (
             <>
               {" "}
-              <a href={demoLink} target="_blank" rel="noreferrer" className="inline-link">
+              <a
+                href={demoLink}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-link"
+              >
                 here
               </a>
             </>
@@ -36,35 +43,44 @@ const ProjectItem = ({
           {technologies}
         </p>
 
-        {link ? (
-          <a className="exp-link" href={link} target="_blank" rel="noreferrer">
+        {cleanLink ? (
+          <a
+            className="exp-link"
+            href={cleanLink}
+            target="_blank"
+            rel="noreferrer"
+          >
             {displayUrl}
           </a>
         ) : null}
       </div>
 
-   <div className="proj-right">
+      <div className="proj-right">
         <div className="proj-date">{date}</div>
 
-        <div className="proj-doodleWrap">
-          {link ? (
-            <a href={link} target="_blank" rel="noreferrer">
+        {imgSrc ? (
+          <div
+            className={`proj-doodleWrap ${
+              isDoodle ? "proj-doodleWrap--ink" : "proj-doodleWrap--card"
+            }`}
+          >
+            {cleanLink ? (
+              <a href={cleanLink} target="_blank" rel="noreferrer">
+                <img
+                  className="proj-doodle"
+                  src={imgSrc}
+                  alt={imgAlt || ""}
+                />
+              </a>
+            ) : (
               <img
                 className="proj-doodle"
                 src={imgSrc}
                 alt={imgAlt || ""}
-                loading="lazy"
               />
-            </a>
-          ) : (
-            <img
-              className="proj-doodle"
-              src={imgSrc}
-              alt={imgAlt || ""}
-              loading="lazy"
-            />
-          )}
-        </div>
+            )}
+          </div>
+        ) : null}
       </div>
     </article>
   );
@@ -86,17 +102,19 @@ export const Projects = () => {
             imgSrc="/assets/robotic-arm-sim.png"
             imgAlt="Robotic arm simulator screenshot"
           />
+
           <ProjectItem
             title="GoodKnight @ ChessHacks"
             blurb="training infrastructure and evaluation pipeline for a neural-network-based chess engine"
             technologies="python, pytorch, docker, aws"
-            link=" https://github.com/choiIsabelle/GoodKnight"
+            link="https://github.com/choiIsabelle/GoodKnight"
             date="2025"
             imgSrc="/assets/chess1.jpg"
-            imgAlt="chess doodle"
+            imgAlt="Chess knight ink doodle"
+            isDoodle
           />
-             <ProjectItem
-    
+
+          <ProjectItem
             title="BooBooBuddy @ ConuHacks X"
             blurb="🏆 winner of Dialogue's challenge to triage healthcare conditions in natural conversation and use location and voice services to set-up an appointment. Demo it"
             technologies="React, Node.js/express, OpenRouter API, Twilio API, GooglePlaces API, Prisma/SQLite"
@@ -104,30 +122,18 @@ export const Projects = () => {
             demoLink="https://youtu.be/MM9-h7IDBh0?si=2LGlW-vzDlIDZB3g"
             date="2026"
             imgSrc="/assets/booboo.png"
-            
-            // imgAlt="TokenTalk project"
+            imgAlt="BooBooBuddy preview"
           />
-  <ProjectItem
-               title="TokenTalk @ uOttawa Hack"
+
+          <ProjectItem
+            title="TokenTalk @ uOttawa Hack"
             blurb="analyze LLM's ability to retain context windows and semantics in translations of Romantic languages."
             technologies="React, Node.js/express, OpenRouter API"
             link="https://github.com/choiIsabelle/uOttahack8-TokenTalk"
             date="2026"
-            // imgSrc="/assets/chess1.png"
-            // imgAlt="TokenTalk project"
           />
         </div>
-
-        {/* <p className="projects-redirect">
-          Want to read more about my thoughts and experiences?{" "}
-          <a href="#" target="_blank" rel="noreferrer" className="inline-link">
-            Check out my articles →
-          </a>
-        </p> */}
       </section>
     </div>
-
-    
   );
-  
 };

@@ -8,13 +8,14 @@ export const Home = () => {
         <div className="home-section">
           <h2 className="h2">Hello!</h2>
           <h1>Michelle Choi</h1>
-          <p>CS @ uOttawa.</p>
+          <p className="home-tagline">CS @ uOttawa.</p>
         </div>
+
         <div className="home-img-container">
           <img
             className="character"
             src="/assets/birdie.jpg"
-            alt="Character illustration"
+            alt="Bird ink wash illustration"
           />
         </div>
       </section>
