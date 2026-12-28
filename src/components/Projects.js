@@ -107,9 +107,9 @@ export const Projects = () => {
             technologies="Three.js, React, TypeScript, Blender, WebGL"
             link="https://github.com/mchoi-cs/robotic-arm-simulator"
             date="2026"
-            imgSrc="/assets/robotic-arm-ink.jpg"
-            videoSrc="/assets/robotic-arm-animated.mp4"
-            imgAlt="Animated robotic rover arm ink sketch"
+            imgSrc="/assets/sea-dragons.jpg"
+            videoSrc="/assets/sea-dragons-animated.mp4"
+            imgAlt="Animated leafy sea dragons ink drawing by Michelle Choi"
             isDoodle
           />
 
@@ -121,7 +121,7 @@ export const Projects = () => {
             date="2025"
             imgSrc="/assets/chess1.jpg"
             videoSrc="/assets/chess-animated.mp4"
-            imgAlt="Animated chess knight ink doodle"
+            imgAlt="Animated chess knight ink doodle by Michelle Choi"
             isDoodle
           />
 
@@ -132,9 +132,9 @@ export const Projects = () => {
             link="https://github.com/mchoi-cs/BooBooBuddy"
             demoLink="https://youtu.be/MM9-h7IDBh0?si=2LGlW-vzDlIDZB3g"
             date="2026"
-            imgSrc="/assets/booboo-ink.jpg"
-            videoSrc="/assets/booboo-animated.mp4"
-            imgAlt="Animated medical stethoscope and apothecary ink sketch"
+            imgSrc="/assets/basset-hound.jpg"
+            videoSrc="/assets/basset-hound-animated.mp4"
+            imgAlt="Animated sad basset hound ink drawing by Michelle Choi"
             isDoodle
           />
 
@@ -144,6 +144,10 @@ export const Projects = () => {
             technologies="React, Node.js/express, OpenRouter API"
             link="https://github.com/choiIsabelle/uOttahack8-TokenTalk"
             date="2026"
+            imgSrc="/assets/two-dragons.jpg"
+            videoSrc="/assets/two-dragons-animated.mp4"
+            imgAlt="Animated two dragons ink drawing by Michelle Choi"
+            isDoodle
           />
         </div>
       </section>

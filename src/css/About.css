@@ -210,6 +210,12 @@ h3,
   max-width: 100%;
 }
 
+.exp-doodleWrap--painting {
+  width: 210px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
 .exp-doodle {
   width: 100%;
   height: auto;
@@ -218,6 +224,12 @@ h3,
   mix-blend-mode: multiply;
   filter: contrast(1.08);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-doodle--painting {
+  mix-blend-mode: normal;
+  filter: none;
+  border-radius: 6px;
 }
 
 .exp-doodleWrap:hover .exp-doodle {

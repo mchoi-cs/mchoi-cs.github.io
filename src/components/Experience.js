@@ -12,12 +12,16 @@ const ExperienceItem = ({
   imgSrc,
   videoSrc,
   imgAlt,
+  isPainting = false,
 }) => {
   const displayUrl = website ? website.replace(/^https?:\/\//, "") : "";
+  const mediaClass = isPainting
+    ? "exp-doodle exp-doodle--painting"
+    : "exp-doodle";
 
   const mediaNode = videoSrc ? (
     <video
-      className="exp-doodle"
+      className={mediaClass}
       src={videoSrc}
       poster={imgSrc}
       autoPlay
@@ -27,7 +31,7 @@ const ExperienceItem = ({
       aria-label={imgAlt || ""}
     />
   ) : (
-    <img className="exp-doodle" src={imgSrc} alt={imgAlt || ""} />
+    <img className={mediaClass} src={imgSrc} alt={imgAlt || ""} />
   );
 
   return (
@@ -61,7 +65,11 @@ const ExperienceItem = ({
         <div className="exp-date">{date}</div>
 
         {imgSrc || videoSrc ? (
-          <div className="exp-doodleWrap">
+          <div
+            className={`exp-doodleWrap ${
+              isPainting ? "exp-doodleWrap--painting" : ""
+            }`}
+          >
             {website ? (
               <a href={website} target="_blank" rel="noreferrer">
                 {mediaNode}
@@ -90,9 +98,10 @@ export const Experience = () => {
             technologies="C++, Python, AWS Bedrock"
             website="https://www.ericsson.com"
             date="September 2026 - December 2026"
-            imgSrc="/assets/foal-ink.jpg"
-            videoSrc="/assets/foal-animated.mp4"
-            imgAlt="Animated foal ink wash drawing"
+            imgSrc="/assets/art3.jpg"
+            videoSrc="/assets/art3-foal-animated.mp4"
+            imgAlt="Animated foal painting by Michelle Choi"
+            isPainting
           />
 
           <ExperienceItem
