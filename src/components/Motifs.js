@@ -1,12 +1,12 @@
 import React from "react";
 
 /**
- * Animated hand-drawn little starfish/seashell mark from Michelle's own dino2.png study.
+ * Animated little sparrow mark from Michelle's own birdie.jpg study.
  */
-export const BrassStar = ({ size = 28, className = "" }) => (
+export const BrassStar = ({ size = 38, className = "" }) => (
   <video
-    src="/assets/little-shell-animated.mp4"
-    poster="/assets/little-shell.png"
+    src="/assets/sparrow-mark-animated.mp4"
+    poster="/assets/sparrow-mark.jpg"
     width={size}
     height={size}
     autoPlay
@@ -19,14 +19,14 @@ export const BrassStar = ({ size = 28, className = "" }) => (
 );
 
 /**
- * Minimal hairline rule with the animated little seashell/starfish doodle in the center.
+ * Minimal hairline rule with the animated sparrow doodle in the center.
  */
 export const SectionRule = () => (
   <div className="section-divider" aria-hidden="true">
     <span className="section-divider-line" />
     <video
-      src="/assets/little-shell-animated.mp4"
-      poster="/assets/little-shell.png"
+      src="/assets/sparrow-mark-animated.mp4"
+      poster="/assets/sparrow-mark.jpg"
       autoPlay
       loop
       muted

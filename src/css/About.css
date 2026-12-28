@@ -63,7 +63,9 @@ h3,
   width: 320px;
   flex: 0 0 320px;
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 28px;
   padding-top: 8px;
 }
 
@@ -83,6 +85,39 @@ h3,
 
 .about-photoWrap:hover .about-photo {
   transform: scale(1.03);
+}
+
+.about-art-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-decoration: none;
+  width: 185px;
+  gap: 6px;
+}
+
+.about-art-painting {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-art-link:hover .about-art-painting {
+  transform: scale(1.03);
+}
+
+.about-art-caption {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.about-art-link:hover .about-art-caption {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--brass);
 }
 
 .about-drawingWrap {

@@ -94,12 +94,37 @@ export const About = () => {
 
           <div className="about-right">
             <figure className="about-photoWrap">
-              <img
-                src="/assets/dino2.png"
-                alt="Shells and starfish ink drawing"
+              <video
+                src="/assets/dino2-shells-animated.mp4"
+                poster="/assets/dino2.png"
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-label="Animated shells and starfish ink drawing"
                 className="about-photo"
               />
             </figure>
+
+            <a
+              href="https://michellechoi-art.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="about-art-link"
+              title="View my art gallery"
+            >
+              <video
+                src="/assets/art3-foal-animated.mp4"
+                poster="/assets/art3.jpg"
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-label="Foal painting linking to Michelle Choi's art gallery"
+                className="about-art-painting"
+              />
+              <span className="about-art-caption">my art site ↗</span>
+            </a>
           </div>
         </div>
 

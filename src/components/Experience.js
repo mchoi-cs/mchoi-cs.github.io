@@ -12,16 +12,14 @@ const ExperienceItem = ({
   imgSrc,
   videoSrc,
   imgAlt,
-  isPainting = false,
+  doodleLink,
 }) => {
   const displayUrl = website ? website.replace(/^https?:\/\//, "") : "";
-  const mediaClass = isPainting
-    ? "exp-doodle exp-doodle--painting"
-    : "exp-doodle";
+  const targetHref = doodleLink || website;
 
   const mediaNode = videoSrc ? (
     <video
-      className={mediaClass}
+      className="exp-doodle"
       src={videoSrc}
       poster={imgSrc}
       autoPlay
@@ -31,7 +29,7 @@ const ExperienceItem = ({
       aria-label={imgAlt || ""}
     />
   ) : (
-    <img className={mediaClass} src={imgSrc} alt={imgAlt || ""} />
+    <img className="exp-doodle" src={imgSrc} alt={imgAlt || ""} />
   );
 
   return (
@@ -65,13 +63,9 @@ const ExperienceItem = ({
         <div className="exp-date">{date}</div>
 
         {imgSrc || videoSrc ? (
-          <div
-            className={`exp-doodleWrap ${
-              isPainting ? "exp-doodleWrap--painting" : ""
-            }`}
-          >
-            {website ? (
-              <a href={website} target="_blank" rel="noreferrer">
+          <div className="exp-doodleWrap">
+            {targetHref ? (
+              <a href={targetHref} target="_blank" rel="noreferrer">
                 {mediaNode}
               </a>
             ) : (
@@ -97,11 +91,11 @@ export const Experience = () => {
             desc="Cloud RAN Layer 1"
             technologies="C++, Python, AWS Bedrock"
             website="https://www.ericsson.com"
+            doodleLink="https://michellechoi-art.vercel.app/"
             date="September 2026 - December 2026"
-            imgSrc="/assets/art3.jpg"
-            videoSrc="/assets/art3-foal-animated.mp4"
-            imgAlt="Animated foal painting by Michelle Choi"
-            isPainting
+            imgSrc="/assets/foal-ink-light.jpg"
+            videoSrc="/assets/foal-animated.mp4"
+            imgAlt="Animated black and white foal ink wash drawing"
           />
 
           <ExperienceItem
