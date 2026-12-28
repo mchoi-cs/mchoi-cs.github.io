@@ -10,9 +10,25 @@ const ExperienceItem = ({
   website,
   date,
   imgSrc,
+  videoSrc,
   imgAlt,
 }) => {
   const displayUrl = website ? website.replace(/^https?:\/\//, "") : "";
+
+  const mediaNode = videoSrc ? (
+    <video
+      className="exp-doodle"
+      src={videoSrc}
+      poster={imgSrc}
+      autoPlay
+      loop
+      muted
+      playsInline
+      aria-label={imgAlt || ""}
+    />
+  ) : (
+    <img className="exp-doodle" src={imgSrc} alt={imgAlt || ""} />
+  );
 
   return (
     <article className="exp-item">
@@ -44,22 +60,14 @@ const ExperienceItem = ({
       <div className="exp-right">
         <div className="exp-date">{date}</div>
 
-        {imgSrc ? (
+        {imgSrc || videoSrc ? (
           <div className="exp-doodleWrap">
             {website ? (
               <a href={website} target="_blank" rel="noreferrer">
-                <img
-                  className="exp-doodle"
-                  src={imgSrc}
-                  alt={imgAlt || ""}
-                />
+                {mediaNode}
               </a>
             ) : (
-              <img
-                className="exp-doodle"
-                src={imgSrc}
-                alt={imgAlt || ""}
-              />
+              mediaNode
             )}
           </div>
         ) : null}
@@ -79,9 +87,9 @@ export const Experience = () => {
             company="Ericsson"
             roleLine="Software Engineering Intern"
             desc="Cloud RAN Layer 1"
-            technologies="C++"
+            technologies="C++, Python, AWS Bedrock"
             website="https://www.ericsson.com"
-            date="2026 - Present"
+            date="September 2026 - December 2026"
           />
 
           <ExperienceItem
@@ -92,7 +100,8 @@ export const Experience = () => {
             website="https://www.ford.com"
             date="September 2025 - August 2026"
             imgSrc="/assets/car.jpeg"
-            imgAlt="Ford truck ink doodle"
+            videoSrc="/assets/car-animated.mp4"
+            imgAlt="Animated Ford truck ink doodle"
           />
         </div>
 

@@ -16,12 +16,12 @@ export const About = () => {
               </p>
 
               <p>
-                I&apos;m currently working at Ericsson. I approach engineering
-                from first principles. While black-box abstractions are useful
-                for managing scope in day-to-day work, I believe they should
-                never limit how deeply you understand a system, especially in
-                firmware and robotics, where subtle failures occur right at the
-                hardware boundary.
+                I want to work in firmware and robotics, and I approach
+                engineering from first principles. While black-box abstractions
+                are useful for managing scope in day-to-day work, I believe
+                they should never limit how deeply you understand a system,
+                especially in firmware and robotics, where subtle failures occur
+                right at the hardware boundary.
               </p>
 
               <p>
@@ -79,9 +79,14 @@ export const About = () => {
             </div>
 
             <figure className="about-drawingWrap">
-              <img
-                src="/assets/Dino.jpg"
-                alt="Dinosaur skeleton ink drawing"
+              <video
+                src="/assets/dino-animated.mp4"
+                poster="/assets/Dino.jpg"
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-label="Animated dinosaur skeleton ink drawing"
                 className="about-drawing"
               />
             </figure>

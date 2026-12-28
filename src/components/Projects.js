@@ -9,12 +9,28 @@ const ProjectItem = ({
   link,
   date,
   imgSrc,
+  videoSrc,
   imgAlt,
   demoLink,
   isDoodle,
 }) => {
   const cleanLink = link ? link.trim() : "";
   const displayUrl = cleanLink ? cleanLink.replace(/^https?:\/\//, "") : "";
+
+  const mediaNode = videoSrc ? (
+    <video
+      className="proj-doodle"
+      src={videoSrc}
+      poster={imgSrc}
+      autoPlay
+      loop
+      muted
+      playsInline
+      aria-label={imgAlt || ""}
+    />
+  ) : (
+    <img className="proj-doodle" src={imgSrc} alt={imgAlt || ""} />
+  );
 
   return (
     <article className="exp-item">
@@ -58,7 +74,7 @@ const ProjectItem = ({
       <div className="proj-right">
         <div className="proj-date">{date}</div>
 
-        {imgSrc ? (
+        {imgSrc || videoSrc ? (
           <div
             className={`proj-doodleWrap ${
               isDoodle ? "proj-doodleWrap--ink" : "proj-doodleWrap--card"
@@ -66,18 +82,10 @@ const ProjectItem = ({
           >
             {cleanLink ? (
               <a href={cleanLink} target="_blank" rel="noreferrer">
-                <img
-                  className="proj-doodle"
-                  src={imgSrc}
-                  alt={imgAlt || ""}
-                />
+                {mediaNode}
               </a>
             ) : (
-              <img
-                className="proj-doodle"
-                src={imgSrc}
-                alt={imgAlt || ""}
-              />
+              mediaNode
             )}
           </div>
         ) : null}
@@ -110,7 +118,8 @@ export const Projects = () => {
             link="https://github.com/choiIsabelle/GoodKnight"
             date="2025"
             imgSrc="/assets/chess1.jpg"
-            imgAlt="Chess knight ink doodle"
+            videoSrc="/assets/chess-animated.mp4"
+            imgAlt="Animated chess knight ink doodle"
             isDoodle
           />
 

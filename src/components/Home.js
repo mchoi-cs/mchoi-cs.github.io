@@ -12,10 +12,15 @@ export const Home = () => {
         </div>
 
         <div className="home-img-container">
-          <img
+          <video
             className="character"
-            src="/assets/birdie.jpg"
-            alt="Bird ink wash illustration"
+            src="/assets/birdie-animated.mp4"
+            poster="/assets/birdie.jpg"
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label="Animated bird ink wash illustration"
           />
         </div>
       </section>
